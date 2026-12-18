@@ -20,6 +20,15 @@ Rig: RTX 2080 Ti 22 GB (sm_75, PCIe 3.0). Model: Qwen4-35B-A3B abliterated UD-Q4
 
 Cumulative over stock: **prefill 1932 → 2277 (+17.9 %), decode 117.9 → 128.1 (+8.6 %)** — n=2, one machine, indicative only. Log acceptance: no `not covered` / `unsupported down type` lines in the engine log.
 
+## Updates
+
+本表随每次新提交更新（新条目置顶；实测列在 stage 结果出来前填 `pending`）。
+
+| 日期 | 提交/PR | 改动 | 实测效果 |
+|------|---------|------|----------|
+| 2026-12-18 | `08a7ec07a`（fork 主干，含上游 PR #9937 / #9152） | kqd fused prefill + GDN TC 路径（env 四键 `STRATA_PF_FUSED/_SM75/_KQ/_KQD=1`）；q4-lite 22 GB 卡型上限 | prefill 1932→2277 (+17.9 %)，decode 117.9→128.1 (+8.6 %)（n=2 指示性，见表上） |
+| 2027-01-03 | `audit-turing-20270103`（#8965 / #5137 / #7991） | GR up75/down 分组 LR==256 分支；sm_75 5-8 列 interleaved 表；SELECT_LONG 编译门 | pending（stage C 冷发 A/B 结果出来后补） |
+
 ## More
 
 - Patch-level detail and build notes: [README-TURING.md](README-TURING.md).
