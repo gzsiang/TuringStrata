@@ -27,7 +27,9 @@ Cumulative over stock: **prefill 1932 → 2277 (+17.9 %), decode 117.9 → 128.1
 | 日期 | 提交/PR | 改动 | 实测效果 |
 |------|---------|------|----------|
 | 2026-12-18 | `08a7ec07a`（fork 主干，含上游 PR #9937 / #9152） | kqd fused prefill + GDN TC 路径（env 四键 `STRATA_PF_FUSED/_SM75/_KQ/_KQD=1`）；q4-lite 22 GB 卡型上限 | prefill 1932→2277 (+17.9 %)，decode 117.9→128.1 (+8.6 %)（n=2 指示性，见表上） |
-| 2027-01-03 | `audit-turing-20270103`（#8965 / #5137 / #7991） | GR up75/down 分组 LR==256 分支；sm_75 5-8 列 interleaved 表；SELECT_LONG 编译门 | pending（stage C 冷发 A/B 结果出来后补） |
+| 2027-01-03 | `audit-turing-20270103`（#8965 / #5137 / #7991） | GR up75/down 分组 LR==256 分支；sm_75 5-8 列 interleaved 表；SELECT_LONG 编译门 | **均未采纳并入 main**：A 2281.7/122.2、B 2284.6/124.0、C 2288.6/123.1、D 2291.0/119.9、F 2247.9/116.1（#8965 双键 decode −6.4 %）；E 初测 2282.0/131.2(79 %) 但固定题面复核 130.8 vs B 138.4 未复现；#5137 窗口不触发 |
+
+教训：冷发 nonce 每发不同 → 接受率随内容波动，A/B 须固定题面 + 多轮均值；temp=0 思考模型仍非确定。
 
 ## More
 
