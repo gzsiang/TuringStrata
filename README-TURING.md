@@ -38,6 +38,15 @@ The KQD fused path needs ALL FOUR env vars:
 Log acceptance: no `not covered` / `unsupported down type` lines in the engine
 log. n=2, one machine, not a benchmark - treat the numbers as indicative.
 
+## Recommended runtime env (RTX 2080 Ti 22 GB, measured 2027-01-03)
+
+Measured on the rig above (cold-send A/B, paired nonces, 4 shots/arm, reused=0):
+- STRATA_PF_FUSED=1 STRATA_PF_FUSED_SM75=1 STRATA_PF_FUSED_KQ=1 STRATA_PF_FUSED_KQD=1  (required for the #9937 fused path; +17.9% prefill, +8.6% decode vs stock)
+- STRATA_DEQUANT_SIDE=1  (bitwise; +6.1% decode, 4-pair A/B)
+- STRATA_BF16_TC=0  (BF16 tensor-core projections measured negative on decode)
+- STRATA_SM75_PERF default-on (series kernels)
+Rejected after measurement (don't bother): GR_UP75=2/GR_DOWN_TG=4 combo (-6.4% decode), SPEC 2 (-5.3%), SPEC_LONG_CTX=65536 (-10.6%), QSA_ROWS (-1.7%), SIDE_MIXER=2 (-2.9%), ATTN_DAILY (+2.0% within noise), PLE_COMPACT (already on), BATCH=2 multi-slot (~1.1-1.2x aggregate ceiling: window/draft budget, not KV).
+
 ## License
 
 MIT, same as upstream - see [LICENSE](LICENSE).
